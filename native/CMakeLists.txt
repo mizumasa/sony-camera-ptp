@@ -12,14 +12,27 @@ set(LIBUSB_PREFIX_HINTS
   "$ENV{CONDA_PREFIX}/Library"
   "$ENV{CONDA_PREFIX}")
 
-find_path(LIBUSB_INCLUDE_DIR
-  NAMES libusb-1.0/libusb.h
-  HINTS ${LIBUSB_PREFIX_HINTS}
-  PATH_SUFFIXES include Library/include)
-find_library(LIBUSB_LIBRARY
-  NAMES usb-1.0 libusb-1.0
-  HINTS ${LIBUSB_PREFIX_HINTS}
-  PATH_SUFFIXES lib lib64 Library/lib Library/lib64)
+if (DEFINED ENV{LIBUSB_ROOT} AND NOT "$ENV{LIBUSB_ROOT}" STREQUAL "")
+  find_path(LIBUSB_INCLUDE_DIR
+    NAMES libusb-1.0/libusb.h
+    PATHS "$ENV{LIBUSB_ROOT}"
+    PATH_SUFFIXES include Library/include
+    NO_DEFAULT_PATH)
+  find_library(LIBUSB_LIBRARY
+    NAMES usb-1.0 libusb-1.0
+    PATHS "$ENV{LIBUSB_ROOT}"
+    PATH_SUFFIXES lib lib64 Library/lib Library/lib64
+    NO_DEFAULT_PATH)
+else()
+  find_path(LIBUSB_INCLUDE_DIR
+    NAMES libusb-1.0/libusb.h
+    HINTS ${LIBUSB_PREFIX_HINTS}
+    PATH_SUFFIXES include Library/include)
+  find_library(LIBUSB_LIBRARY
+    NAMES usb-1.0 libusb-1.0
+    HINTS ${LIBUSB_PREFIX_HINTS}
+    PATH_SUFFIXES lib lib64 Library/lib Library/lib64)
+endif()
 
 if (NOT LIBUSB_INCLUDE_DIR OR NOT LIBUSB_LIBRARY)
   message(FATAL_ERROR

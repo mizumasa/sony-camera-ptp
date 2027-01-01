@@ -13,6 +13,17 @@
 
 ## Release
 
+Before a release, run the isolated install and camera connection smoke test:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File .\scripts\pre_release_smoke_test.ps1
+```
+
+The script uses only this repository folder as the install source. It builds a
+temporary wheel environment, enumerates the first connected camera, opens a PTP
+session, and closes it. It does not capture an image or change camera settings.
+
 ```powershell
 git add .
 git commit -m "Release 0.1.0"

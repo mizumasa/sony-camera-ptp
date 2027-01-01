@@ -31,7 +31,7 @@ python -m pip install .
 
 リポジトリのGitHub Actionsは、Windows x64、Linux x86_64、macOS Intel、macOS
 Apple Silicon向けのwheelを自動生成します。リリース手順とPyPI Trusted Publishingの
-初回設定は、ルートの [RELEASING.md](../RELEASING.md) を参照してください。
+初回設定は [RELEASING.md](RELEASING.md) を参照してください。
 
 ライブビュー表示にはOpenCVを追加します。
 

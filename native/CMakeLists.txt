@@ -15,16 +15,30 @@ set(LIBUSB_PREFIX_HINTS
 if (DEFINED ENV{LIBUSB_ROOT} AND NOT "$ENV{LIBUSB_ROOT}" STREQUAL "")
   unset(LIBUSB_INCLUDE_DIR CACHE)
   unset(LIBUSB_LIBRARY CACHE)
-  find_path(LIBUSB_INCLUDE_DIR
-    NAMES libusb-1.0/libusb.h
-    PATHS "$ENV{LIBUSB_ROOT}"
-    PATH_SUFFIXES include Library/include
-    NO_DEFAULT_PATH)
-  find_library(LIBUSB_LIBRARY
-    NAMES usb-1.0 libusb-1.0
-    PATHS "$ENV{LIBUSB_ROOT}"
-    PATH_SUFFIXES lib lib64 Library/lib Library/lib64
-    NO_DEFAULT_PATH)
+  set(LIBUSB_ROOT_PATH "$ENV{LIBUSB_ROOT}")
+  if (APPLE AND EXISTS "${LIBUSB_ROOT_PATH}/universal2")
+    set(LIBUSB_ROOT_PATH "${LIBUSB_ROOT_PATH}/universal2")
+  endif()
+  if (APPLE AND
+      EXISTS "${LIBUSB_ROOT_PATH}/include/libusb-1.0/libusb.h" AND
+      EXISTS "${LIBUSB_ROOT_PATH}/lib/libusb-1.0.dylib")
+    set(LIBUSB_INCLUDE_DIR
+      "${LIBUSB_ROOT_PATH}/include" CACHE PATH "libusb include directory" FORCE)
+    set(LIBUSB_LIBRARY
+      "${LIBUSB_ROOT_PATH}/lib/libusb-1.0.dylib"
+      CACHE FILEPATH "libusb library" FORCE)
+  else()
+    find_path(LIBUSB_INCLUDE_DIR
+      NAMES libusb-1.0/libusb.h
+      PATHS "${LIBUSB_ROOT_PATH}"
+      PATH_SUFFIXES include Library/include
+      NO_DEFAULT_PATH)
+    find_library(LIBUSB_LIBRARY
+      NAMES usb-1.0 libusb-1.0
+      PATHS "${LIBUSB_ROOT_PATH}"
+      PATH_SUFFIXES lib lib64 Library/lib Library/lib64
+      NO_DEFAULT_PATH)
+  endif()
 else()
   find_path(LIBUSB_INCLUDE_DIR
     NAMES libusb-1.0/libusb.h

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-work_dir="${RUNNER_TEMP:-/tmp}/sony-camera-ptp-libusb-universal2"
+work_dir="${GITHUB_WORKSPACE:-${RUNNER_TEMP:-/tmp}}/.ci-libusb-universal2"
 source_dir="${work_dir}/src"
 rm -rf "${work_dir}"
 mkdir -p "${work_dir}"

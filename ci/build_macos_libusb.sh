@@ -6,7 +6,7 @@ source_dir="${work_dir}/src"
 rm -rf "${work_dir}"
 mkdir -p "${work_dir}"
 
-git clone --depth 1 https://github.com/libusb/libusb.git "${source_dir}"
+git clone --depth 1 https://github.com/libusb/libusb-cmake.git "${source_dir}"
 
 for arch in arm64 x86_64; do
   cmake -S "${source_dir}" -B "${work_dir}/build-${arch}" \
@@ -20,9 +20,12 @@ done
 
 mkdir -p "${work_dir}/universal2/include" "${work_dir}/universal2/lib"
 cp -R "${work_dir}/arm64/include/libusb-1.0" "${work_dir}/universal2/include/"
+arm64_libusb="$(find "${work_dir}/arm64/lib" -maxdepth 1 -type f -name 'libusb-1.0*.dylib' | head -n 1)"
+x86_64_libusb="$(find "${work_dir}/x86_64/lib" -maxdepth 1 -type f -name 'libusb-1.0*.dylib' | head -n 1)"
+test -n "${arm64_libusb}" && test -n "${x86_64_libusb}"
 lipo -create \
-  "${work_dir}/arm64/lib/libusb-1.0.dylib" \
-  "${work_dir}/x86_64/lib/libusb-1.0.dylib" \
+  "${arm64_libusb}" \
+  "${x86_64_libusb}" \
   -output "${work_dir}/universal2/lib/libusb-1.0.dylib"
 install_name_tool -id "@rpath/libusb-1.0.dylib" \
   "${work_dir}/universal2/lib/libusb-1.0.dylib"

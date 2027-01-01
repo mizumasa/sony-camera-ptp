@@ -12,6 +12,7 @@ for arch in arm64 x86_64; do
   cmake -S "${source_dir}" -B "${work_dir}/build-${arch}" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_OSX_ARCHITECTURES="${arch}" \
+    -DCMAKE_OSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-11.0}" \
     -DCMAKE_INSTALL_PREFIX="${work_dir}/${arch}" \
     -DLIBUSB_BUILD_SHARED_LIBS=ON \
     -DLIBUSB_BUILD_TESTING=OFF

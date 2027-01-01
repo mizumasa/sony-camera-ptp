@@ -2,7 +2,17 @@
 
 Windows、Linux、macOSからSonyカメラをUSB/PTP経由で制御するためのPythonラッパーです。
 
-このフォルダは `CameraRemoteCommand-2.02.00` の外側にあり、SDKフォルダの内容を変更しません。ネイティブブリッジは `native/`、利用例は `examples/` に分離しています。
+## 重要なお知らせ
+
+この非公式ライブラリは、ソニー株式会社のCamera Remote Command Ver. 2.02.00を基に開発されました。Creative Codingおよび芸術的創作活動での利用を目的としています。
+
+本ソフトウェアを使用してソニーのカメラを操作した場合、ソニーのメーカー保証の対象外になります。
+
+用途について一部制限があります。了承の上ソフトウェアを使用して下さい。
+
+使用にあたっては、関連する法律および利用規約を遵守してください。商用利用は許可されますが、本ソフトウェアの品質や性能について保証はありません。
+
+本ソフトウェアは Camera Remote Command Ver. 2.02.00 対応のソニー製カメラでのみ動作し、すべての機種での動作を保証するものではありません。
 
 ## Python API
 
@@ -21,7 +31,7 @@ with manager.connect(devices[0]) as camera:
 
 ## ローカルインストール
 
-libusbの開発ファイルを用意した環境では、次のコマンドでwheel相当のローカルインストールを行えます。`CameraRemoteCommand-2.02.00` は不要です。
+libusbの開発ファイルを用意した環境では、次のコマンドでwheel相当のローカルインストールを行えます。
 
 ```bash
 python -m pip install .
@@ -54,14 +64,4 @@ with manager.connect_all() as cameras:
 
 ## 重要な配布方針
 
-`CameraRemoteCommand-2.02.00` のサンプルを参照したプロトコル実装ですが、ビルド時・実行時にSDKフォルダは参照しません。
-
 ネイティブブリッジのビルドにはlibusb-1.0が必要です。Python層だけはネイティブライブラリなしでもインストールでき、接続時に分かりやすいエラーを返します。
-
-## 予定するwheel
-
-- Windows: `win_amd64`
-- Linux: `manylinux` / `linux_x86_64`、必要に応じてaarch64
-- macOS: `universal2`（arm64 + x86_64）
-
-実カメラを使った動作確認には、対象OS、libusb、対象カメラが必要です。

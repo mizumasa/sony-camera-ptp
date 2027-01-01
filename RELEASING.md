@@ -21,6 +21,13 @@ git push origin main
 git push origin v0.1.0
 ```
 
+When publishing from the parent `CP_07_PyCrSDK` repository, the manual export
+script can push the package root and the release tag in one command:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish-sony-camera-ptp.ps1 -Push -Tag v0.1.0
+```
+
 Normal pushes to `main` build and test wheels. Only a `v*` tag starts the PyPI
 publish workflow. PyPI releases are immutable, so a new version is required
 for every publication.

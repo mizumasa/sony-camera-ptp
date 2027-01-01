@@ -1,6 +1,13 @@
 """Public API for the cross-platform Sony camera wrapper."""
 
-from .camera import Camera, CameraInfo, CameraManager, Response
+from .camera import (
+    Camera,
+    CameraInfo,
+    CameraManager,
+    CaptureResult,
+    ObjectInfo,
+    Response,
+)
 from .errors import (
     CameraError,
     CameraNotFoundError,
@@ -14,6 +21,8 @@ __all__ = [
     "CameraInfo",
     "CameraManager",
     "CameraNotFoundError",
+    "CaptureResult",
+    "ObjectInfo",
     "NativeBackendUnavailableError",
     "PtpError",
     "Response",

@@ -24,9 +24,17 @@ devices = manager.enumerate()
 
 with manager.connect(devices[0]) as camera:
     camera.open_session()
-    camera.capture()
-    camera.capture_to("photo.jpg", object_handle=0xFFFFC001)
+    result = camera.capture_still("captures/photo.jpg", save_media="both")
+    print(result.path)
     camera.close_session()
+```
+
+静止画の保存先は `capture_still()` に指定できます。未指定なら実行フォルダ直下、フォルダを指定した場合はそのフォルダ直下に、カメラ内のファイル名（例: `DSC00001.JPG`）で保存します。ファイル名を指定した場合はその名前で保存します。親フォルダが存在しない場合は自動作成されます。`save_media` は `"host"`、`"camera"`、`"both"` を指定でき、デフォルトはPCとカメラのメモリーカード両方です。最初に認識されたカメラで撮影するサンプルは次のコマンドで実行できます。
+
+```bash
+python examples/capture_still.py
+python examples/capture_still.py --output captures
+python examples/capture_still.py --output captures/my-photo.jpg
 ```
 
 ## ローカルインストール
@@ -58,8 +66,11 @@ python examples/liveview_imshow.py
 with manager.connect_all() as cameras:
     for camera in cameras:
         camera.open_session()
-        camera.capture(f"{camera.info.serial_number or camera.info.device_address}.jpg")
-        camera.close_session()
+        try:
+            filename = f"captures/{camera.info.serial_number or camera.info.device_address}.jpg"
+            camera.capture_still(filename)
+        finally:
+            camera.close_session()
 ```
 
 ## 重要な配布方針

@@ -31,7 +31,9 @@ jobs:
       CIBW_BUILD_VERBOSITY: 1
       CIBW_ENVIRONMENT_WINDOWS: LIBUSB_ROOT=C:/vcpkg/installed/x64-windows
       CIBW_ENVIRONMENT_LINUX: LIBUSB_ROOT=/tmp/sony-camera-ptp-libusb LD_LIBRARY_PATH=/tmp/sony-camera-ptp-libusb/lib64:/tmp/sony-camera-ptp-libusb/lib
-      CIBW_ENVIRONMENT_MACOS: LIBUSB_ROOT=${{ github.workspace }}/.ci-libusb-universal2
+      CIBW_ENVIRONMENT_MACOS: >-
+        LIBUSB_ROOT=${{ github.workspace }}/.ci-libusb-universal2
+        DYLD_LIBRARY_PATH=${{ github.workspace }}/.ci-libusb-universal2/universal2/lib
       CIBW_BEFORE_ALL_LINUX: bash ci/build_libusb_linux.sh
       CIBW_REPAIR_WHEEL_COMMAND_LINUX: >-
         LD_LIBRARY_PATH=/tmp/sony-camera-ptp-libusb/lib64:/tmp/sony-camera-ptp-libusb/lib

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["scikit-build-core>=0.9"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "sony-camera-ptp"
+version = "0.1.0"
+description = "Cross-platform Python wrapper for Sony Camera Remote Command PTP control"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Proprietary SDK terms apply to the native backend"}
+authors = [{name = "Sony Camera Remote Python contributors"}]
+keywords = ["sony", "camera", "ptp", "usb", "remote-control"]
+dependencies = []
+optional-dependencies = {liveview = ["opencv-python>=4.8", "numpy>=1.24"]}
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+]
+
+[tool.scikit-build]
+cmake.source-dir = "native"
+wheel.packages = ["src/sony_camera_ptp"]
+sdist.include = ["native/**", "src/**", "examples/**", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

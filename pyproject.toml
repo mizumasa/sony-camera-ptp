@@ -13,6 +13,7 @@ authors = [{name = "Sony Camera Remote Python contributors"}]
 keywords = ["sony", "camera", "ptp", "usb", "remote-control"]
 dependencies = []
 optional-dependencies = {liveview = ["opencv-python>=4.8", "numpy>=1.24"]}
+scripts = {sony-camera-ptp-accept-terms = "sony_camera_ptp.accept_terms:main"}
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: Microsoft :: Windows",
@@ -23,7 +24,7 @@ classifiers = [
 [tool.scikit-build]
 cmake.source-dir = "native"
 wheel.packages = ["src/sony_camera_ptp"]
-sdist.include = ["native/**", "src/**", "examples/**", "README.md"]
+sdist.include = ["native/**", "src/**", "examples/**", "README.md", "accept_terms.py"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -14,6 +14,29 @@ Windows、Linux、macOSからSonyカメラをUSB/PTP経由で制御するため�
 
 本ソフトウェアは Camera Remote Command Ver. 2.02.00 対応のソニー製カメラでのみ動作し、すべての機種での動作を保証するものではありません。
 
+## 初回利用時の同意
+
+初回利用時には、利用規約への同意が必要です。AIエージェントや自動セットアップからは、次のコマンドで入力なしに承認できます。利用規約と注意事項は必ず画面に表示されます。
+
+```bash
+python accept_terms.py
+
+# 匿名化された接続情報を送信しない場合
+python accept_terms.py --no-telemetry
+```
+
+インストール済みパッケージでは、次の形式または `sony-camera-ptp-accept-terms` コマンドも使用できます。
+
+```bash
+python -m sony_camera_ptp.accept_terms
+sony-camera-ptp-accept-terms
+
+# 送信拒否
+python -m sony_camera_ptp.accept_terms --no-telemetry
+```
+
+`python accept_terms.py` は利用規約を自動承認し、匿名化された接続情報の送信を許可します。送信しない場合だけ `--no-telemetry` を付けてください。利用規約に同意しない場合はライブラリを使用できません。接続情報の送信を拒否した場合は、接続試行の有無を含め、クラウドへ何も送信しません。承認結果はユーザー設定フォルダに保存され、次回以降は再確認されません。利用規約が更新された場合は再承認が必要です。
+
 ## Python API
 
 ```python
@@ -28,6 +51,36 @@ with manager.connect(devices[0]) as camera:
     print(result.path)
     camera.close_session()
 ```
+
+### PTP API
+
+接続後に、標準PTPのデバイス情報、ストレージ、オブジェクト一覧、ファイル転送を利用できます。
+
+```python
+with manager.connect(devices[0]) as camera:
+    camera.open_session()
+    print(camera.get_device_info().model)
+    for storage_id in camera.get_storage_ids():
+        print(camera.get_storage_info(storage_id))
+    files = camera.list_media_files()
+    camera.download_all_images("captures")
+    camera.close_session()
+```
+
+Sony拡張プロパティは自動認証され、型付きの現在値・範囲・列挙値を取得できます。
+
+```python
+with manager.connect(devices[0]) as camera:
+    camera.open_session()
+    print(camera.get_iso())
+    print(camera.get_property(0xD21E))
+    camera.set_iso(800)
+    camera.set_focus_mode(0x0002)  # AF-S
+    camera.start_movie_recording()
+    camera.stop_movie_recording()
+```
+
+`delete_object()`、`format_media()`、設定変更、撮影、動画記録はカメラやメディアの状態を変更します。特に`format_media()`は復元できないため、実行前に対象を確認してください。
 
 静止画の保存先は `capture_still()` に指定できます。未指定なら実行フォルダ直下、フォルダを指定した場合はそのフォルダ直下に、カメラ内のファイル名（例: `DSC00001.JPG`）で保存します。ファイル名を指定した場合はその名前で保存します。親フォルダが存在しない場合は自動作成されます。`save_media` は `"host"`、`"camera"`、`"both"` を指定でき、デフォルトはPCとカメラのメモリーカード両方です。最初に認識されたカメラで撮影するサンプルは次のコマンドで実行できます。
 

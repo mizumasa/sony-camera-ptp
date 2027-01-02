@@ -102,6 +102,10 @@ class NativeBackend:
         lib.sc_receive.restype = ctypes.c_int
         lib.sc_wait_event.argtypes = [ctypes.c_void_p, ctypes.POINTER(_Response)]
         lib.sc_wait_event.restype = ctypes.c_int
+        lib.sc_reset.argtypes = [ctypes.c_void_p]
+        lib.sc_reset.restype = ctypes.c_int
+        lib.sc_clear_halt.argtypes = [ctypes.c_void_p]
+        lib.sc_clear_halt.restype = ctypes.c_int
         lib.sc_free_data.argtypes = [ctypes.c_void_p]
         lib.sc_free_data.restype = None
         lib.sc_last_error.argtypes = []
@@ -169,6 +173,16 @@ class NativeBackend:
         if rc != 0:
             raise PtpError(self.last_error(), rc)
         return event
+
+    def reset(self, handle: int) -> None:
+        code = self.lib.sc_reset(handle)
+        if code != 0:
+            raise PtpError(self.last_error(), code)
+
+    def clear_halt(self, handle: int) -> None:
+        code = self.lib.sc_clear_halt(handle)
+        if code != 0:
+            raise PtpError(self.last_error(), code)
 
     def open_session(self, handle: int) -> None:
         self.send(handle, 0x1002, [1])
